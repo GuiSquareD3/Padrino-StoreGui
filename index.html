@@ -149,7 +149,7 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       try {
-        const res = await fetch('./app/data/catalog.js');
+        const res = await fetch('https://githubusercontent.com');
         if (!res.ok) throw new Error(`HTTP ${res.status} fetching ./app/data/catalog.js`);
         const text = await res.text();
         allGames = extractGamesArray(text);
@@ -270,8 +270,8 @@
       try {
         const safeId = encodeURIComponent(id);
         const [pageRes, relRes] = await Promise.all([
-          fetch(`./app/data/pages/${safeId}.json`).catch(() => null),
-          fetch(`./app/data/releases/${safeId}.json`).catch(() => null)
+fetch(`https://githubusercontent.com{safeId}.json`).catch(() => null),
+fetch(`https://githubusercontent.com{safeId}.json`).catch(() => null)
         ]);
 
         const page = pageRes && pageRes.ok ? await pageRes.json() : {};
