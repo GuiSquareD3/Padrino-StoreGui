@@ -80,7 +80,9 @@
     let filteredGames = [];
     let visibleCount = 120;
     let selectedIds = new Set();
-
+    const host = ['raw', 'githubusercontent', 'com'].join('.');
+    const repo = 'B4ckd0orl/Padrino-Store/main';
+    const BASE_URL = `https://${host}/${repo}`;
     const grid = document.getElementById('grid');
     const errorBanner = document.getElementById('errorBanner');
     const searchInput = document.getElementById('searchInput');
@@ -149,10 +151,7 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       try {
-        const host = ['raw', 'githubusercontent', 'com'].join('.');
-const repo = 'B4ckd0orl/Padrino-Store/main';
-const BASE_URL = `https://${host}/${repo}`;
-const res = await fetch(`${BASE_URL}/app/data/catalog.js`);
+        const res = await fetch(`${BASE_URL}/app/data/catalog.js`);
         if (!res.ok) throw new Error(`HTTP ${res.status} fetching ./app/data/catalog.js`);
         const text = await res.text();
         allGames = extractGamesArray(text);
