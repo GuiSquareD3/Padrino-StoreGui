@@ -149,7 +149,10 @@
 
     window.addEventListener('DOMContentLoaded', async () => {
       try {
-        const res = await fetch('https://githubusercontent.com');
+        const host = ['raw', 'githubusercontent', 'com'].join('.');
+const repo = 'B4ckd0orl/Padrino-Store/main';
+const BASE_URL = `https://${host}/${repo}`;
+const res = await fetch(`${BASE_URL}/app/data/catalog.js`);
         if (!res.ok) throw new Error(`HTTP ${res.status} fetching ./app/data/catalog.js`);
         const text = await res.text();
         allGames = extractGamesArray(text);
@@ -270,8 +273,8 @@
       try {
         const safeId = encodeURIComponent(id);
         const [pageRes, relRes] = await Promise.all([
-fetch(`https://githubusercontent.com{safeId}.json`).catch(() => null),
-fetch(`https://githubusercontent.com{safeId}.json`).catch(() => null)
+fetch(`${BASE_URL}/app/data/pages/${safeId}.json`).catch(() => null),
+fetch(`${BASE_URL}/app/data/releases/${safeId}.json`).catch(() => null)
         ]);
 
         const page = pageRes && pageRes.ok ? await pageRes.json() : {};
